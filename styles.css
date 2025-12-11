@@ -1,0 +1,37 @@
+body,html {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+button {
+    width: 75px;
+    height: 75px;
+} /* change button width and height if too small */
+
+.equals {
+    flex: 1;
+}
+
+.functions-row, 
+.top-row, 
+.upper-middle-row, 
+.lower-middle-row, 
+.bottom-row {
+  display: flex;
+  gap: 0; 
+}
+
+/* .display {
+    width: 300px;
+    height: 100px;
+} */
+
+/* define width and height of display */
