@@ -9,12 +9,19 @@ body {
     align-items: center;
     margin: 0;
     padding: 0;
+    background-color: #331E36;
 }
 
 button {
     width: 75px;
     height: 75px;
-} /* change button width and height if too small */
+    background-color: #5F4E97;
+    border-color: #63457D;
+    color: #AE84A9;
+    font-size: 20px;
+    font-weight: 700;
+    font-family: Arial, Helvetica, sans-serif;
+}
 
 .equals {
     flex: 1;
@@ -29,9 +36,39 @@ button {
   gap: 0; 
 }
 
-/* .display {
-    width: 300px;
-    height: 100px;
-} */
+.display {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    width: 307px;
+    height: 100px; 
+    border-radius: 10px;
+    margin-bottom: 10px;
+    background-color: #41337A;
+    box-sizing: border-box;
+    border: 4px solid #3A2958;
+}
 
-/* define width and height of display */
+.display-text {
+    color: #807FBE;
+    padding: 10px;
+    font-size: larger;
+    font-family: "Brush Script MT","Lucida handwriting",cursive;
+}
+
+.calculator-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 25px;
+    border: 7px solid #3A2958;
+    background-color: #63457D;
+}
+
+.calculator-buttons {
+    border: 4px solid #3A2958;
+    border-radius: 8px;
+}
+
+/* see whether u want a different font */
