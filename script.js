@@ -1,6 +1,10 @@
 let operand1 = null;
 let operator = null;
 let operand2 = null;
+const buttons = document.querySelectorAll("button");
+const displayText = document.querySelector(".display-text");
+let currentDisplay = displayText.textContent;
+let operatorPressed = false;
 
 function add(num1, num2) {
     return num1 + num2;
@@ -46,3 +50,22 @@ function operate(operand1,operand2,operator) {
     };
     return result;
 };
+
+buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+        if (button.id === "function") {
+            console.log("Does not need outputting to display!");
+        } else if (button.classList.contains("operator")) {
+            currentDisplay = button.textContent;
+            displayText.textContent = currentDisplay;
+            operatorPressed = true; // show the operator on display once pressed
+        } else {
+            if (operatorPressed === true) {
+                currentDisplay = ""; // if an operator is currently on the display, clear the display ready for the new number
+                operatorPressed = false;
+            };
+            currentDisplay += button.textContent;
+            displayText.textContent = currentDisplay;
+        };
+    });
+});
