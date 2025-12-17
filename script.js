@@ -46,8 +46,9 @@ function operate(operand1,operand2,operator) {
             break;
         default:
             console.error("Unknown operator: result is null.");
+            return;
     };
-    return result;
+    return parseFloat(result.toFixed(7));
 };
 
 function resetCalc(result) {
@@ -57,28 +58,36 @@ function resetCalc(result) {
   operatorPressed = false;
 };
 
+function handleEquals() {
+    operand2 = displayText.textContent;
+    let result = operate(Number(operand1),Number(operand2),operator);
+    displayText.textContent = result;
+    resetCalc(result);
+};
+
+function handleOperatorChaining(button) {
+    if (operator === null) { // if we don't have an operator, the user has entered a number for the first time & we now set this as they have pressed an operator.
+        operand1 = displayText.textContent; 
+    } else {
+        operand2 = displayText.textContent;
+        operand1 = operate(Number(operand1),Number(operand2),operator); // if we do, they have entered all the required information to calculate a new result & this is now the new operand1
+        displayText.textContent = operand1;
+    };
+    operator = button.textContent; // flags are updated to reflect an operator was pressed
+    operatorPressed = true;
+};
+
 buttons.forEach((button) => {
     button.addEventListener("click", () => {
         if (button.id === "function" && button.classList.contains("equals")) {
-            operand2 = displayText.textContent; // when equals is pressed, we know user has finished inputting the second operand
-            let result = operate(Number(operand1),Number(operand2),operator);
-            displayText.textContent = result;
-            resetCalc(result);
+            handleEquals();
         } else if (button.id === "function") {
             console.log("Does not need outputting to display!");
         } else if (button.classList.contains("operator")) {
-            if (operand1 !== null && operator !== null) {
-                operand2 = displayText.textContent;
-                operand1 = operate(Number(operand1),Number(operand2),operator);
-                displayText.textContent = operand1;
-            } else {
-              operand1 = displayText.textContent;
-            };
-            operator = button.textContent;
-            operatorPressed = true;
+            handleOperatorChaining(button);
         } else {
             if (operatorPressed === true) {
-                displayText.textContent = ""; // if an operator is currently on the display, clear the display ready for the new number
+                displayText.textContent = "";
                 operatorPressed = false;
             };
             displayText.textContent += button.textContent;
