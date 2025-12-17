@@ -3,7 +3,6 @@ let operator = null;
 let operand2 = null;
 const buttons = document.querySelectorAll("button");
 const displayText = document.querySelector(".display-text");
-let currentDisplay = displayText.textContent;
 let operatorPressed = false;
 
 function add(num1, num2) {
@@ -29,16 +28,16 @@ function divide(num1,num2) {
 function operate(operand1,operand2,operator) {
     let result = null;
     switch(operator) {
-        case "add":
+        case "+":
             result = add(operand1,operand2);
             break;
-        case "subtract":
+        case "-":
             result = subtract(operand1,operand2);
             break;
-        case "multiply":
+        case "X":
             result = multiply(operand1,operand2);
             break;
-        case "divide":
+        case "/":
             try {
                 result = divide(operand1,operand2);
             } catch(e) {
@@ -51,21 +50,38 @@ function operate(operand1,operand2,operator) {
     return result;
 };
 
+function resetCalc(result) {
+  operand1 = result;
+  operand2 = null;
+  operator = null;
+  operatorPressed = false;
+};
+
 buttons.forEach((button) => {
     button.addEventListener("click", () => {
-        if (button.id === "function") {
+        if (button.id === "function" && button.classList.contains("equals")) {
+            operand2 = displayText.textContent; // when equals is pressed, we know user has finished inputting the second operand
+            let result = operate(Number(operand1),Number(operand2),operator);
+            displayText.textContent = result;
+            resetCalc(result);
+        } else if (button.id === "function") {
             console.log("Does not need outputting to display!");
         } else if (button.classList.contains("operator")) {
-            currentDisplay = button.textContent;
-            displayText.textContent = currentDisplay;
-            operatorPressed = true; // show the operator on display once pressed
+            if (operand1 !== null && operator !== null) {
+                operand2 = displayText.textContent;
+                operand1 = operate(Number(operand1),Number(operand2),operator);
+                displayText.textContent = operand1;
+            } else {
+              operand1 = displayText.textContent;
+            };
+            operator = button.textContent;
+            operatorPressed = true;
         } else {
             if (operatorPressed === true) {
-                currentDisplay = ""; // if an operator is currently on the display, clear the display ready for the new number
+                displayText.textContent = ""; // if an operator is currently on the display, clear the display ready for the new number
                 operatorPressed = false;
             };
-            currentDisplay += button.textContent;
-            displayText.textContent = currentDisplay;
+            displayText.textContent += button.textContent;
         };
     });
 });
