@@ -4,6 +4,7 @@ let operand2 = null;
 const buttons = document.querySelectorAll("button");
 const displayText = document.querySelector(".display-text");
 let operatorPressed = false;
+let previousButton = null;
 
 function add(num1, num2) {
     return num1 + num2;
@@ -51,18 +52,31 @@ function operate(operand1,operand2,operator) {
     return parseFloat(result.toFixed(7));
 };
 
-function resetCalc(result) {
+function fullReset() {
+    operand1 = null;
+    operand2 = null;
+    operator = null;
+    operatorPressed = null;
+    displayText.textContent = "";
+    previousButton = null;
+}
+
+function refreshCalc(result) {
   operand1 = result;
   operand2 = null;
   operator = null;
   operatorPressed = false;
 };
 
-function handleEquals() {
+function handleEquals(button) {
+    if (button.classList.contains("operator") || button.classList.contains("function") || button.classList.contains("decimal-point")) {
+        operator = null;
+        return;
+    };
     operand2 = displayText.textContent;
     let result = operate(Number(operand1),Number(operand2),operator);
     displayText.textContent = result;
-    resetCalc(result);
+    refreshCalc(result);
 };
 
 function handleOperatorChaining(button) {
@@ -80,7 +94,9 @@ function handleOperatorChaining(button) {
 buttons.forEach((button) => {
     button.addEventListener("click", () => {
         if (button.id === "function" && button.classList.contains("equals")) {
-            handleEquals();
+            handleEquals(previousButton);
+        } else if (button.classList.contains("all-clear")) {
+            fullReset();
         } else if (button.id === "function") {
             console.log("Does not need outputting to display!");
         } else if (button.classList.contains("operator")) {
@@ -92,5 +108,6 @@ buttons.forEach((button) => {
             };
             displayText.textContent += button.textContent;
         };
+        previousButton = button;
     });
 });
