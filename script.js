@@ -1,9 +1,11 @@
 let operand1 = null;
 let operator = null;
 let operand2 = null;
+let result = null;
 const buttons = document.querySelectorAll("button");
 const displayText = document.querySelector(".display-text");
 let operatorPressed = false;
+let hasError = false;
 let previousButton = null;
 
 function add(num1, num2) {
@@ -26,6 +28,12 @@ function divide(num1,num2) {
     };
 };
 
+function logError(e) {
+    console.error(e);
+    displayText.textContent = e.message;
+    hasError = true;
+};
+
 function operate(operand1,operand2,operator) {
     let result = null;
     switch(operator) {
@@ -41,9 +49,9 @@ function operate(operand1,operand2,operator) {
         case "/":
             try {
                 result = divide(operand1,operand2);
-            } catch(e) {
-                console.error(e);
-            }
+            } catch(error) {
+                logError(error);
+            };
             break;
         default:
             console.error("Unknown operator: result is null.");
@@ -56,10 +64,12 @@ function fullReset() {
     operand1 = null;
     operand2 = null;
     operator = null;
-    operatorPressed = null;
+    operatorPressed = false;
     displayText.textContent = "";
     previousButton = null;
-}
+    result = null;
+    hasError = false;
+};
 
 function refreshCalc(result) {
   operand1 = result;
@@ -93,7 +103,9 @@ function handleOperatorChaining(button) {
 
 buttons.forEach((button) => {
     button.addEventListener("click", () => {
-        if (button.id === "function" && button.classList.contains("equals")) {
+        if (hasError === true && !button.classList.contains("all-clear")) { 
+            return;
+        } else if (button.id === "function" && button.classList.contains("equals")) {
             handleEquals(previousButton);
         } else if (button.classList.contains("all-clear")) {
             fullReset();
@@ -102,11 +114,15 @@ buttons.forEach((button) => {
         } else if (button.classList.contains("operator")) {
             handleOperatorChaining(button);
         } else {
-            if (operatorPressed === true) {
-                displayText.textContent = "";
+            if (previousButton !== null && previousButton.classList.contains("equals")) {
+                fullReset();
+                displayText.textContent = button.textContent; // new number after an equals means full reset & update display with first number
+            } else if (operatorPressed === true) {
+                displayText.textContent = button.textContent; // new number after operator 
                 operatorPressed = false;
+            } else {
+                displayText.textContent += button.textContent; // no operators/equals/functions means that the user is just trying to enter a multidigit number
             };
-            displayText.textContent += button.textContent;
         };
         previousButton = button;
     });
