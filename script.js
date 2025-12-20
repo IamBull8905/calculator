@@ -112,7 +112,12 @@ function handleBackspace(removedChar) {
     displayText.textContent = displayText.textContent.slice(0,-1);
 };
 
-function handleOperatorChaining(button,decimalLocked) {
+function handleOperatorChaining(button,previousButton,decimalLocked) {
+    if (button.classList.contains("operator") && previousButton.classList.contains("operator")) {
+      operator = button.textContent;
+      operatorPressed = true;
+      return;
+    };
     if (decimalLocked === true) {
         toggleDecimalPoint();
     };
@@ -125,6 +130,18 @@ function handleOperatorChaining(button,decimalLocked) {
     };
     operator = button.textContent; // flags are updated to reflect an operator was pressed
     operatorPressed = true;
+};
+
+function handleNumbers(button,previousButton) {
+    if (previousButton !== null && previousButton.classList.contains("equals")) {
+        fullReset();
+        displayText.textContent = button.textContent; // new number after an equals means full reset & update display with first number
+    } else if (operatorPressed === true) {
+        displayText.textContent = button.textContent; // new number after operator 
+        operatorPressed = false;
+    } else {
+        displayText.textContent += button.textContent; // no operators/equals/functions means that the user is just trying to enter a multidigit number
+    };
 };
 
 buttons.forEach((button) => {
@@ -144,17 +161,9 @@ buttons.forEach((button) => {
         } else if (button.id === "function") {
             console.log("Does not need outputting to display!");
         } else if (button.classList.contains("operator")) {
-            handleOperatorChaining(button,decimalLocked);
+            handleOperatorChaining(button,previousButton,decimalLocked);
         } else {
-            if (previousButton !== null && previousButton.classList.contains("equals")) {
-                fullReset();
-                displayText.textContent = button.textContent; // new number after an equals means full reset & update display with first number
-            } else if (operatorPressed === true) {
-                displayText.textContent = button.textContent; // new number after operator 
-                operatorPressed = false;
-            } else {
-                displayText.textContent += button.textContent; // no operators/equals/functions means that the user is just trying to enter a multidigit number
-            };
+            handleNumbers(button,previousButton);
         };
         previousButton = button;
     });
