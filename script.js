@@ -105,6 +105,13 @@ function handleEquals(button) {
     refreshCalc(result);
 };
 
+function handleBackspace(removedChar) {
+    if (removedChar === ".") {
+        toggleDecimalPoint();
+    };
+    displayText.textContent = displayText.textContent.slice(0,-1);
+};
+
 function handleOperatorChaining(button,decimalLocked) {
     if (decimalLocked === true) {
         toggleDecimalPoint();
@@ -131,6 +138,9 @@ buttons.forEach((button) => {
             handleEquals(previousButton);
         } else if (button.classList.contains("all-clear")) {
             fullReset();
+        } else if (button.classList.contains("backspace")) {
+            let removedChar = displayText.textContent.slice(-1);
+            handleBackspace(removedChar);
         } else if (button.id === "function") {
             console.log("Does not need outputting to display!");
         } else if (button.classList.contains("operator")) {
