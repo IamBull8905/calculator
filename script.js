@@ -4,6 +4,8 @@ let operand2 = null;
 let result = null;
 const buttons = document.querySelectorAll("button");
 const displayText = document.querySelector(".display-text");
+const decimalPoint = document.querySelector(".decimal-point");
+let decimalLocked = false;
 let operatorPressed = false;
 let hasError = false;
 let previousButton = null;
@@ -60,6 +62,18 @@ function operate(operand1,operand2,operator) {
     return parseFloat(result.toFixed(7));
 };
 
+function toggleDecimalPoint() {
+    if (decimalLocked === false) {
+        decimalPoint.classList.add("lock-decimal-point");
+        decimalPoint.disabled = true;
+        decimalLocked = true;
+    } else {
+        decimalPoint.classList.remove("lock-decimal-point");
+        decimalPoint.disabled = false;
+        decimalLocked = false;
+    };
+};
+
 function fullReset() {
     operand1 = null;
     operand2 = null;
@@ -69,6 +83,8 @@ function fullReset() {
     previousButton = null;
     result = null;
     hasError = false;
+    decimalLocked = true;
+    toggleDecimalPoint();
 };
 
 function refreshCalc(result) {
@@ -89,7 +105,10 @@ function handleEquals(button) {
     refreshCalc(result);
 };
 
-function handleOperatorChaining(button) {
+function handleOperatorChaining(button,decimalLocked) {
+    if (decimalLocked === true) {
+        toggleDecimalPoint();
+    };
     if (operator === null) { // if we don't have an operator, the user has entered a number for the first time & we now set this as they have pressed an operator.
         operand1 = displayText.textContent; 
     } else {
@@ -105,6 +124,9 @@ buttons.forEach((button) => {
     button.addEventListener("click", () => {
         if (hasError === true && !button.classList.contains("all-clear")) { 
             return;
+        } else if (button.classList.contains("decimal-point")) {
+            displayText.textContent += button.textContent;
+            toggleDecimalPoint();
         } else if (button.id === "function" && button.classList.contains("equals")) {
             handleEquals(previousButton);
         } else if (button.classList.contains("all-clear")) {
@@ -112,7 +134,7 @@ buttons.forEach((button) => {
         } else if (button.id === "function") {
             console.log("Does not need outputting to display!");
         } else if (button.classList.contains("operator")) {
-            handleOperatorChaining(button);
+            handleOperatorChaining(button,decimalLocked);
         } else {
             if (previousButton !== null && previousButton.classList.contains("equals")) {
                 fullReset();

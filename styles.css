@@ -71,4 +71,10 @@ button {
     border-radius: 8px;
 }
 
+.lock-decimal-point {
+    background-color: #705DAC;
+    opacity: 0.8;
+    cursor: not-allowed;
+}
+
 /* see whether u want a different font */
