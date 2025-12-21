@@ -144,6 +144,14 @@ function handleNumbers(button,previousButton) {
     };
 };
 
+function handlePlusMinus() {
+    if (isNaN(displayText.textContent)) {
+        return;
+    };
+    let change = Number(displayText.textContent) * -1;
+    displayText.textContent = change;
+};
+
 buttons.forEach((button) => {
     button.addEventListener("click", () => {
         if (hasError === true && !button.classList.contains("all-clear")) { 
@@ -158,6 +166,8 @@ buttons.forEach((button) => {
         } else if (button.classList.contains("backspace")) {
             let removedChar = displayText.textContent.slice(-1);
             handleBackspace(removedChar);
+        } else if (button.classList.contains("plus-minus")) {
+            handlePlusMinus();
         } else if (button.id === "function") {
             console.log("Does not need outputting to display!");
         } else if (button.classList.contains("operator")) {
